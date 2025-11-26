@@ -1,0 +1,31 @@
+<library path="franka_arm_controllers">
+    <class name="franka_arm_controllers/JointImpedanceIKController"
+        type="franka_arm_controllers::JointImpedanceIKController"
+        base_class_type="controller_interface::ControllerInterface">
+        <description>
+            The JointImpedanceIKController single arm controller for joint impedance control.
+        </description>
+    </class>
+    <!-- ========== ADDED FOR VLA DELTA EEF REPLAY - START ========== -->
+    <!-- To revert: delete this entire class entry -->
+    <class name="franka_arm_controllers/DeltaEEFIKController"
+        type="franka_arm_controllers::DeltaEEFIKController"
+        base_class_type="controller_interface::ControllerInterface">
+        <description>
+            The DeltaEEFIKController for replaying recorded Delta EEF actions (VLA training).
+            Accepts World-frame Delta EEF commands directly.
+        </description>
+    </class>
+    <!-- ========== ADDED FOR VLA DELTA EEF REPLAY - END ========== -->
+    <!-- ========== ADDED FOR VLA JOINT VELOCITY REPLAY - START ========== -->
+    <!-- To revert: delete this entire class entry -->
+    <class name="franka_arm_controllers/DeltaJointPositionController"
+        type="franka_arm_controllers::DeltaJointPositionController"
+        base_class_type="controller_interface::ControllerInterface">
+        <description>
+            The DeltaJointPositionController for replaying recorded joint velocity actions (VLA training).
+            Accepts joint position delta commands and distributes them over 1000Hz control loop.
+        </description>
+    </class>
+    <!-- ========== ADDED FOR VLA JOINT VELOCITY REPLAY - END ========== -->
+</library>

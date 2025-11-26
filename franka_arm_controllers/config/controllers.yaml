@@ -1,0 +1,89 @@
+/**:
+  controller_manager:
+    ros__parameters:
+      update_rate: 1000  # Hz
+
+      joint_state_broadcaster:
+        type: joint_state_broadcaster/JointStateBroadcaster
+
+      franka_robot_state_broadcaster:
+        type: franka_robot_state_broadcaster/FrankaRobotStateBroadcaster
+
+      joint_impedance_ik_controller:
+        type: franka_arm_controllers/JointImpedanceIKController
+
+      # ========== ADDED FOR VLA DELTA EEF REPLAY - START ==========
+      # To revert: delete this section
+      delta_eef_ik_controller:
+        type: franka_arm_controllers/DeltaEEFIKController
+      # ========== ADDED FOR VLA DELTA EEF REPLAY - END ==========
+
+      # ========== ADDED FOR VLA JOINT VELOCITY REPLAY - START ==========
+      # To revert: delete this section
+      delta_joint_position_controller:
+        type: franka_arm_controllers/DeltaJointPositionController
+      # ========== ADDED FOR VLA JOINT VELOCITY REPLAY - END ==========
+
+/**:
+  joint_impedance_ik_controller:
+    ros__parameters:
+      k_gains:
+        - 600.0
+        - 600.0
+        - 600.0
+        - 600.0
+        - 250.0
+        - 150.0
+        - 50.0
+      d_gains:
+        - 30.0
+        - 30.0
+        - 30.0
+        - 30.0
+        - 10.0
+        - 10.0
+        - 5.
+
+  # ========== ADDED FOR VLA DELTA EEF REPLAY - START ==========
+  # To revert: delete this section
+  delta_eef_ik_controller:
+    ros__parameters:
+      k_gains:
+        - 600.0
+        - 600.0
+        - 600.0
+        - 600.0
+        - 250.0
+        - 150.0
+        - 50.0
+      d_gains:
+        - 30.0
+        - 30.0
+        - 30.0
+        - 30.0
+        - 10.0
+        - 10.0
+        - 5.
+  # ========== ADDED FOR VLA DELTA EEF REPLAY - END ==========
+
+  # ========== ADDED FOR VLA JOINT VELOCITY REPLAY - START ==========
+  # To revert: delete this section
+  delta_joint_position_controller:
+    ros__parameters:
+      k_gains:
+        - 600.0
+        - 600.0
+        - 600.0
+        - 600.0
+        - 250.0
+        - 150.0
+        - 50.0
+      d_gains:
+        - 30.0
+        - 30.0
+        - 30.0
+        - 30.0
+        - 10.0
+        - 10.0
+        - 5.0
+  # ========== ADDED FOR VLA JOINT VELOCITY REPLAY - END ==========

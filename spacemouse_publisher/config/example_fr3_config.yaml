@@ -1,0 +1,4 @@
+robot1:
+  namespace: ''
+  device_path: '/dev/hidraw0'
+  operator_position_front: true
